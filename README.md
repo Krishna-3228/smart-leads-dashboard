@@ -31,6 +31,7 @@ A full-stack Lead Management and Pipeline Analytics Dashboard built with the MER
 - [Usage](#usage)
 - [Testing & Scripts](#testing--scripts)
 - [Deployment](#deployment)
+- [Screenshots](#screenshots)
 - [Author](#author)
 
 ---
@@ -307,6 +308,14 @@ npm run build  # Type-checks (tsc -b) and builds production bundle with Vite
 
 - **Frontend (Vercel):** Configured with `client/vercel.json` to rewrite all routes to `/` for React Router SPA navigation, and `client/.env.production` for production API URL configuration.
 - **Backend (AWS EC2 via GitHub Actions):** Pushing to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which runs `server` Jest tests and deploys the updated `server/Dockerfile` container (`gigflow-api`) on EC2 mapped to `127.0.0.1:5001:5000`.
+
+---
+
+## Screenshots
+
+| Analytics Dashboard | Leads Management |
+| :---: | :---: |
+| ![Analytics Dashboard](docs/screenshots/dashboard.png) | ![Leads Management](docs/screenshots/leads.png) |
 
 ---
 
