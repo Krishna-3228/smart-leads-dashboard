@@ -1,12 +1,15 @@
-name: Deploy Backend
+name: CI Tests & Build
 
 on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
 
 jobs:
-  test:
+  server:
     runs-on: ubuntu-latest
 
     defaults:
@@ -24,34 +27,4 @@ jobs:
 
       - run: npm test
 
-  deploy:
-    needs: test
-
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Deploy to EC2
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ${{ secrets.EC2_USER }}
-          key: ${{ secrets.EC2_SSH_KEY }}
-
-          script: |
-            cd ~/smart-leads-dashboard
-
-            git pull origin main
-
-            cd server
-
-            docker stop gigflow-api || true
-            docker rm gigflow-api || true
-
-            docker build -t gigflow-backend .
-
-            docker run -d \
-              --name gigflow-api \
-              --env-file .env \
-              -p 127.0.0.1:5001:5000 \
-              --restart unless-stopped \
-              gigflow-backend
+      - run: npm run build

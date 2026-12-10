@@ -5,6 +5,7 @@ export interface IUser extends mongoose.Document {
   email: string;
   password: string;
   role: "admin" | "sales";
+  /** Base64 WebP data URL (data:image/webp;base64,...) stored directly in MongoDB */
   imageUrl?: string;
 }
 
@@ -35,7 +36,8 @@ const userSchema = new mongoose.Schema<IUser>(
     imageUrl: {
       type: String,
       required: false,
-    }
+      trim: true,
+    },
   },
   {
     timestamps: true,

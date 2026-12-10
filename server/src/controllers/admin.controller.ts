@@ -6,7 +6,7 @@ import bcrypt from "bcryptjs";
 
 import User from "../models/user.model";
 import { AuthRequest } from "../types/auth.types";
-import { getPresignedUrl } from "../utils/s3.utils";
+import { sanitizeImageUrl } from "../utils/image.utils";
 
 export const createUserByAdmin =
   asyncHandler(
@@ -55,9 +55,7 @@ export const createUserByAdmin =
           role,
         });
 
-      const imageUrl = user.imageUrl
-        ? (await getPresignedUrl(user.imageUrl)) ?? undefined
-        : undefined;
+      const imageUrl = sanitizeImageUrl(user.imageUrl);
 
       res.status(201).json({
         message:
@@ -87,19 +85,14 @@ export const getAllUsers =
     ) => {
       const users = await User.find({});
 
-      // Resolve pre-signed URLs for all users who have a profile image key
-      const usersWithSignedUrls = await Promise.all(
-        users.map(async (u) => {
-          const obj = u.toObject() as any;
-          if (obj.imageUrl) {
-            // Returns null on failure (e.g. legacy URL or bad key) → strip it
-            obj.imageUrl = (await getPresignedUrl(obj.imageUrl)) ?? undefined;
-          }
-          return obj;
-        })
-      );
+      // Normalize stored image URLs (drop any legacy S3 object keys)
+      const usersWithImages = users.map((u) => {
+        const obj = u.toObject() as any;
+        obj.imageUrl = sanitizeImageUrl(obj.imageUrl);
+        return obj;
+      });
 
-      res.status(200).json(usersWithSignedUrls);
+      res.status(200).json(usersWithImages);
     }
   );
 
