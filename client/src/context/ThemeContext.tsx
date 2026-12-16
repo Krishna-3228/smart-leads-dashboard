@@ -37,7 +37,9 @@ export const ThemeProvider = ({
         ) as Theme | null;
 
       return (
-        storedTheme || "light"
+        storedTheme === "light" || storedTheme === "dark"
+          ? storedTheme
+          : "dark"
       );
     });
 

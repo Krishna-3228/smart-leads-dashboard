@@ -20,21 +20,7 @@ describe("ThemeContext", () => {
     document.documentElement.className = "";
   });
 
-  it("should default to light theme and set class on HTML element", () => {
-    render(
-      <ThemeProvider>
-        <TestComponent />
-      </ThemeProvider>
-    );
-
-    expect(screen.getByTestId("theme-value").textContent).toBe("light");
-    expect(document.documentElement.classList.contains("dark")).toBe(false);
-    expect(localStorage.getItem("theme")).toBe("light");
-  });
-
-  it("should load stored theme from localStorage", () => {
-    localStorage.setItem("theme", "dark");
-
+  it("should default to dark theme and set class on HTML element", () => {
     render(
       <ThemeProvider>
         <TestComponent />
@@ -43,6 +29,20 @@ describe("ThemeContext", () => {
 
     expect(screen.getByTestId("theme-value").textContent).toBe("dark");
     expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(localStorage.getItem("theme")).toBe("dark");
+  });
+
+  it("should load stored theme from localStorage", () => {
+    localStorage.setItem("theme", "light");
+
+    render(
+      <ThemeProvider>
+        <TestComponent />
+      </ThemeProvider>
+    );
+
+    expect(screen.getByTestId("theme-value").textContent).toBe("light");
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
   });
 
   it("should toggle theme and update localStorage and HTML class list", () => {
@@ -54,16 +54,7 @@ describe("ThemeContext", () => {
 
     const toggleBtn = screen.getByTestId("toggle-btn");
 
-    // Toggle to dark
-    act(() => {
-      toggleBtn.click();
-    });
-
-    expect(screen.getByTestId("theme-value").textContent).toBe("dark");
-    expect(document.documentElement.classList.contains("dark")).toBe(true);
-    expect(localStorage.getItem("theme")).toBe("dark");
-
-    // Toggle back to light
+    // Toggle to light
     act(() => {
       toggleBtn.click();
     });
@@ -71,6 +62,15 @@ describe("ThemeContext", () => {
     expect(screen.getByTestId("theme-value").textContent).toBe("light");
     expect(document.documentElement.classList.contains("dark")).toBe(false);
     expect(localStorage.getItem("theme")).toBe("light");
+
+    // Toggle back to dark
+    act(() => {
+      toggleBtn.click();
+    });
+
+    expect(screen.getByTestId("theme-value").textContent).toBe("dark");
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(localStorage.getItem("theme")).toBe("dark");
   });
 
   it("should throw error if useTheme is used outside ThemeProvider", () => {
