@@ -4,6 +4,31 @@ import toast from "react-hot-toast";
 import { loginUser } from "../services/auth.service";
 import { useAuth } from "../context/AuthContext";
 
+const DEMO_ACCOUNTS = [
+  {
+    roleLabel: "Admin",
+    badge: "Full Access",
+    email: "admin@test.com",
+    password: "password123",
+    cardClass:
+      "border-blue-200/80 dark:border-blue-800/60 bg-gradient-to-br from-blue-50/90 to-indigo-50/70 dark:from-blue-950/40 dark:to-indigo-950/30 hover:from-blue-100/90 hover:to-indigo-100/80 dark:hover:from-blue-950/60 dark:hover:to-indigo-950/50 hover:border-blue-400 dark:hover:border-blue-500/70",
+    roleClass: "text-blue-700 dark:text-blue-400",
+    badgeClass: "bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200",
+    arrowClass: "text-blue-600 dark:text-blue-400",
+  },
+  {
+    roleLabel: "Sales User",
+    badge: "Limited",
+    email: "naira@test.com",
+    password: "password123",
+    cardClass:
+      "border-purple-200/80 dark:border-purple-800/60 bg-gradient-to-br from-purple-50/90 to-pink-50/70 dark:from-purple-950/40 dark:to-pink-950/30 hover:from-purple-100/90 hover:to-pink-100/80 dark:hover:from-purple-950/60 dark:hover:to-pink-950/50 hover:border-purple-400 dark:hover:border-purple-500/70",
+    roleClass: "text-purple-700 dark:text-purple-400",
+    badgeClass: "bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-200",
+    arrowClass: "text-purple-600 dark:text-purple-400",
+  },
+] as const;
+
 const LoginPage = () => {
   const navigate = useNavigate();
   const { login } = useAuth();
@@ -53,7 +78,7 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950 px-4 transition-colors duration-200">
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950 px-4 py-8 transition-colors duration-200">
       <div className="bg-white dark:bg-gray-800 w-full max-w-md rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden">
         {/* Brand header */}
         <div className="bg-gray-900 px-8 py-6 text-center">
@@ -61,11 +86,72 @@ const LoginPage = () => {
           <p className="text-gray-400 text-sm mt-1">Smart Leads Dashboard</p>
         </div>
 
-        {/* Form */}
-        <div className="px-8 py-8">
+        {/* Body */}
+        <div className="px-8 py-7">
           <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-1">Welcome back</h2>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">Sign in to your account to continue</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">
+            Explore right away or sign in with your account
+          </p>
 
+          {/* Quick Demo Access */}
+          <div className="rounded-xl border border-blue-200/80 dark:border-blue-800/50 bg-blue-50/50 dark:bg-blue-950/20 p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-gray-800 dark:text-gray-100">
+                Quick Demo Access
+              </span>
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300">
+                Instant Demo — 1-click sign in
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              {DEMO_ACCOUNTS.map((account) => (
+                <button
+                  key={account.email}
+                  type="button"
+                  disabled={loading}
+                  onClick={() => handleQuickLogin(account.email, account.password)}
+                  className={`group relative flex flex-col items-start p-3 rounded-xl border text-left transition-all duration-200 hover:shadow-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${account.cardClass}`}
+                >
+                  <div className="flex items-center justify-between w-full mb-1 gap-1">
+                    <span className={`text-xs font-bold uppercase tracking-wider ${account.roleClass}`}>
+                      {account.roleLabel}
+                    </span>
+                    <span className={`px-1.5 py-0.5 text-[9px] font-semibold rounded ${account.badgeClass}`}>
+                      {account.badge}
+                    </span>
+                  </div>
+                  <span className="text-xs font-medium text-gray-800 dark:text-gray-200 mt-1 truncate w-full">
+                    {account.email}
+                  </span>
+                  <span className="text-[10px] text-gray-500 dark:text-gray-400 mt-0.5 font-mono">
+                    {account.password}
+                  </span>
+
+                  <span
+                    aria-hidden="true"
+                    className={`absolute bottom-2.5 right-2.5 text-xs opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 font-bold ${account.arrowClass}`}
+                  >
+                    →
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Divider */}
+          <div className="relative my-6">
+            <div className="absolute inset-0 flex items-center" aria-hidden="true">
+              <div className="w-full border-t border-gray-200 dark:border-gray-700"></div>
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-white dark:bg-gray-800 px-2.5 text-gray-500 dark:text-gray-400 font-semibold tracking-wider">
+                or sign in with email
+              </span>
+            </div>
+          </div>
+
+          {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">
@@ -109,56 +195,6 @@ const LoginPage = () => {
               {loading ? "Signing in…" : "Sign In"}
             </button>
           </form>
-
-          {/* Quick Demo Access */}
-          <div className="relative my-6">
-            <div className="absolute inset-0 flex items-center" aria-hidden="true">
-              <div className="w-full border-t border-gray-200 dark:border-gray-700"></div>
-            </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-white dark:bg-gray-800 px-2 text-gray-500 dark:text-gray-400 font-semibold tracking-wider">
-                Quick Demo Access
-              </span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 mt-4">
-            <button
-              type="button"
-              disabled={loading}
-              onClick={() => handleQuickLogin("admin@test.com", "password123")}
-              className="group relative flex flex-col items-start p-3.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 hover:bg-gradient-to-br hover:from-blue-50 hover:to-indigo-50 dark:bg-gray-900/30 dark:hover:from-blue-950/20 dark:hover:to-indigo-950/20 text-left transition-all duration-300 hover:shadow-md hover:border-blue-500/50 dark:hover:border-blue-500/30 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              <div className="flex items-center justify-between w-full mb-1">
-                <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">Admin</span>
-                <span className="px-1.5 py-0.5 text-[9px] font-semibold bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 rounded">Full Access</span>
-              </div>
-              <span className="text-xs font-medium text-gray-800 dark:text-gray-250 mt-1 truncate w-full">admin@test.com</span>
-              <span className="text-[10px] text-gray-400 dark:text-gray-500 mt-0.5 font-mono">password123</span>
-              
-              <span className="absolute bottom-3 right-3 text-xs opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300 text-blue-600 dark:text-blue-400 font-bold">
-                →
-              </span>
-            </button>
-
-            <button
-              type="button"
-              disabled={loading}
-              onClick={() => handleQuickLogin("naira@test.com", "password123")}
-              className="group relative flex flex-col items-start p-3.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 hover:bg-gradient-to-br hover:from-purple-50 hover:to-pink-50 dark:bg-gray-900/30 dark:hover:from-purple-950/20 dark:hover:to-pink-950/20 text-left transition-all duration-300 hover:shadow-md hover:border-purple-500/50 dark:hover:border-purple-500/30 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              <div className="flex items-center justify-between w-full mb-1">
-                <span className="text-xs font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider">Sales User</span>
-                <span className="px-1.5 py-0.5 text-[9px] font-semibold bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-200 rounded">Limited</span>
-              </div>
-              <span className="text-xs font-medium text-gray-800 dark:text-gray-250 mt-1 truncate w-full">naira@test.com</span>
-              <span className="text-[10px] text-gray-400 dark:text-gray-500 mt-0.5 font-mono">password123</span>
-
-              <span className="absolute bottom-3 right-3 text-xs opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300 text-purple-600 dark:text-purple-400 font-bold">
-                →
-              </span>
-            </button>
-          </div>
 
           <p className="text-center text-sm text-gray-500 dark:text-gray-400 mt-6">
             Don't have an account?{" "}
