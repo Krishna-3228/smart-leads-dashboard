@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import toast from "react-hot-toast";
 import { loginUser } from "../services/auth.service";
 import { useAuth } from "../context/AuthContext";
+import ThemeToggleButton from "../components/ThemeToggleButton";
 
 const DEMO_ACCOUNTS = [
   {
@@ -78,7 +79,8 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950 px-4 py-8 transition-colors duration-200">
+    <div className="relative min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950 px-4 py-16 md:py-8 transition-colors duration-200">
+      <ThemeToggleButton className="absolute top-4 right-4 z-10" />
       <div className="bg-white dark:bg-gray-800 w-full max-w-md rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden">
         {/* Brand header */}
         <div className="bg-gray-900 px-8 py-6 text-center">
